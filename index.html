@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile Card App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="appbar">My Profile</header>
+
+  {# Reusable contact row - same idea as ContactRow widget in Flutter #}
+  {% macro contact_row(icon, text) %}
+    <div class="contact-row">
+      <span class="icon">{{ icon|safe }}</span>
+      <span class="text">{{ text }}</span>
+    </div>
+  {% endmacro %}
+
+  {% set email_icon %}
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>
+  {% endset %}
+  {% set phone_icon %}
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg>
+  {% endset %}
+  {% set location_icon %}
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+  {% endset %}
+
+  <main class="page">
+    <section class="card">
+      <div class="avatar">{{ initials }}</div>
+      <h1 class="name">{{ profile.name }}</h1>
+      <p class="role">{{ profile.role }}</p>
+      <hr>
+      {{ contact_row(email_icon, profile.email) }}
+      {{ contact_row(phone_icon, profile.phone) }}
+      {{ contact_row(location_icon, profile.city) }}
+    </section>
+  </main>
+</body>
+</html>
